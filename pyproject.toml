@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-econ-lab"
+version = "0.1.0"
+description = "Game economy analytics lab with a static site, Dash dashboard, and DOCX article pipeline."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "dash>=2.18,<3.0",
+  "matplotlib>=3.9,<4.0",
+  "numpy>=1.26,<3.0",
+  "pandas>=2.2,<3.0",
+  "plotly>=5.24,<6.0",
+  "python-docx>=1.1,<2.0",
+  "scipy>=1.14,<2.0",
+  "kaleido>=0.2.1,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.10,<25.0",
+  "pytest>=8.3,<9.0",
+  "ruff>=0.6.8,<0.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["shared/src", "dashboard-app"]
+include = ["game_econ_lab*", "dashboard_app*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"article/export_figures.py" = ["E402", "I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["shared/tests"]
