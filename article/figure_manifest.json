@@ -1,0 +1,28 @@
+{
+  "[График 1]": {
+    "filename": "posterior_ab.png",
+    "caption": "График 1. Апостериорные распределения Beta–Bernoulli для вариантов A и B.",
+    "alt_title": "Posterior A/B"
+  },
+  "[График 2]": {
+    "filename": "retention_km.png",
+    "caption": "График 2. Kaplan–Meier survival curve и контрольные точки D1/D7/D30.",
+    "alt_title": "Retention KM"
+  },
+  "[График 3]": {
+    "filename": "lorenz_curve.png",
+    "caption": "График 3. Lorenz curve и концентрация выручки игроков.",
+    "alt_title": "Lorenz curve"
+  },
+  "[График 4]": {
+    "filename": "ltv_monte_carlo.png",
+    "caption": "График 4. Monte Carlo распределение LTV и вероятность превышения CPI.",
+    "alt_title": "LTV Monte Carlo"
+  },
+  "[График 5]": {
+    "filename": "economy_sankey.png",
+    "caption": "График 5. Sankey-диаграмма потоков taps/sinks по synthetic economy.",
+    "alt_title": "Economy Sankey"
+  }
+}
+
