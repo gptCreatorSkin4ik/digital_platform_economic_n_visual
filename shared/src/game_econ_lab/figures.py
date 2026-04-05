@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import plotly.graph_objects as go
 
+from .bayes import prior_grid
+
 
 def apply_lab_theme(fig: go.Figure) -> go.Figure:
     """Apply a consistent visual theme across figures."""
@@ -50,10 +52,24 @@ def make_conversion_interval_figure(report: dict[str, object], method: str = "wi
     return apply_lab_theme(fig)
 
 
-def make_posterior_figure(report: dict[str, object]) -> go.Figure:
-    """Create the posterior density chart for variants A and B."""
+def make_posterior_figure(
+    report: dict[str, object],
+    alpha_prior: float = 1.0,
+    beta_prior: float = 1.0,
+) -> go.Figure:
+    """Create posterior and prior density chart for variants A and B."""
     posterior = report["posterior"]
+    prior = prior_grid(alpha_prior=alpha_prior, beta_prior=beta_prior)
     fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=prior["theta"],
+            y=prior["density"],
+            mode="lines",
+            name=f"Prior Beta({alpha_prior:.2f}, {beta_prior:.2f})",
+            line={"width": 2, "color": "#64748B", "dash": "dot"},
+        )
+    )
     for variant, color in (("A", "#264653"), ("B", "#D97757")):
         curve = posterior[variant]
         fig.add_trace(
@@ -61,9 +77,22 @@ def make_posterior_figure(report: dict[str, object]) -> go.Figure:
                 x=curve["theta"],
                 y=curve["density"],
                 mode="lines",
-                name=f"{variant}: mean={curve['mean']:.3f}",
+                name=(
+                    f"{variant}: mean={curve['mean']:.3f}, "
+                    f"95% CrI [{curve['ci_low']:.2%}, {curve['ci_high']:.2%}]"
+                ),
                 line={"width": 3, "color": color},
             )
+        )
+        fig.add_vline(
+            x=curve["ci_low"],
+            line={"color": color, "width": 1.5, "dash": "dash"},
+            opacity=0.85,
+        )
+        fig.add_vline(
+            x=curve["ci_high"],
+            line={"color": color, "width": 1.5, "dash": "dash"},
+            opacity=0.85,
         )
 
     superiority = posterior["probability_superiority"]
@@ -182,6 +211,87 @@ def make_ltv_histogram(report: dict[str, object]) -> go.Figure:
         xaxis_title="LTV",
         yaxis_title="Количество симуляций",
         bargap=0.05,
+    )
+    return apply_lab_theme(figure)
+
+
+def make_ltv_forecast_figure(report: dict[str, object]) -> go.Figure:
+    """Create the cumulative LTV forecast fan chart."""
+    forecast = report["forecast_curve"]
+    timeline = forecast["timeline"]
+    figure = go.Figure()
+    figure.add_trace(
+        go.Scatter(
+            x=timeline,
+            y=forecast["p90"],
+            mode="lines",
+            line={"width": 0},
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=timeline,
+            y=forecast["p10"],
+            mode="lines",
+            fill="tonexty",
+            fillcolor="rgba(38, 70, 83, 0.18)",
+            line={"width": 0},
+            name="P10–P90",
+            hovertemplate="Day %{x}<br>P10: %{y:.2f}<extra></extra>",
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=timeline,
+            y=forecast["mean"],
+            mode="lines+markers",
+            name="Mean cumulative LTV",
+            line={"color": "#264653", "width": 3},
+        )
+    )
+    figure.add_hline(
+        y=report["cpi"], line={"color": "#D97757", "dash": "dash"}, annotation_text="CPI"
+    )
+    figure.update_layout(
+        title="Прогноз кумулятивного LTV",
+        xaxis_title="День жизни когорты",
+        yaxis_title="Кумулятивный LTV",
+    )
+    return apply_lab_theme(figure)
+
+
+def make_ltv_sensitivity_figure(report: dict[str, object]) -> go.Figure:
+    """Create CPI sensitivity figure for break-even probability."""
+    sensitivity = report["cpi_sensitivity"]
+    figure = go.Figure()
+    figure.add_trace(
+        go.Scatter(
+            x=sensitivity["cpi"],
+            y=sensitivity["probability_break_even"],
+            mode="lines+markers",
+            line={"color": "#0F766E", "width": 3},
+            marker={"size": 7},
+            name="P(LTV > CPI)",
+            customdata=sensitivity["mean_roi"],
+            hovertemplate=(
+                "CPI: %{x:.2f}<br>"
+                "P(LTV > CPI): %{y:.1%}<br>"
+                "mean ROI: %{customdata:.1%}<extra></extra>"
+            ),
+        )
+    )
+    figure.add_vline(
+        x=report["cpi"], line={"color": "#D97757", "dash": "dash"}, annotation_text="Current CPI"
+    )
+    figure.add_hline(y=0.5, line={"color": "#64748B", "dash": "dot"}, annotation_text="50%")
+    figure.add_hline(y=0.75, line={"color": "#64748B", "dash": "dot"}, annotation_text="75%")
+    figure.update_layout(
+        title=report["recommendation"]["label"],
+        xaxis_title="CPI",
+        yaxis_title="Вероятность окупаемости",
+        yaxis={"tickformat": ".0%", "range": [0, 1]},
     )
     return apply_lab_theme(figure)
 

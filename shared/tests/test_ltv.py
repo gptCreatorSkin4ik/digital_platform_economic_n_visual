@@ -13,3 +13,16 @@ def test_simulation_reproducible_by_seed() -> None:
     assert first["p50"] == second["p50"]
     assert first["p90"] == second["p90"]
     assert first["ltv_samples"][:10] == second["ltv_samples"][:10]
+
+
+def test_simulation_contains_forecast_sensitivity_and_recommendation() -> None:
+    """Extended report should include actionable forecast payloads."""
+    report = simulate_ltv_roi([0.2, 0.5, 2.0, 4.5, 7.0], cpi=1.1, n_simulations=1500, seed=4)
+    assert "recommendation" in report
+    assert "cpi_sensitivity" in report
+    assert "forecast_curve" in report
+    assert report["recommendation"]["action"] in {"scale", "test", "hold"}
+    assert len(report["cpi_sensitivity"]["cpi"]) == len(
+        report["cpi_sensitivity"]["probability_break_even"]
+    )
+    assert len(report["forecast_curve"]["timeline"]) == len(report["forecast_curve"]["mean"])

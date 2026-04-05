@@ -84,15 +84,15 @@ def control_panel() -> html.Div:
                         value="wilson",
                         clearable=False,
                     ),
-                    html.Label("Prior α"),
+                    html.Label("Prior α (априорные успехи)"),
                     dcc.Input(id="prior-alpha", type="number", value=1.0, min=0.1, step=0.1),
-                    html.Label("Prior β"),
+                    html.Label("Prior β (априорные неуспехи)"),
                     dcc.Input(id="prior-beta", type="number", value=1.0, min=0.1, step=0.1),
-                    html.Label("Monte Carlo N"),
-                    dcc.Input(id="mc-sims", type="number", value=10000, min=1000, step=1000),
-                    html.Label("Seed"),
+                    html.Label("Monte Carlo N (число симуляций)"),
+                    dcc.Input(id="mc-sims", type="number", value=5000, min=1000, step=500),
+                    html.Label("Seed симуляции"),
                     dcc.Input(id="mc-seed", type="number", value=42, min=1, step=1),
-                    html.Label("CPI"),
+                    html.Label("CPI (cost per install)"),
                     dcc.Input(id="cpi-input", type="number", value=1.25, min=0.1, step=0.05),
                     html.Label("Resource type"),
                     dcc.Dropdown(
@@ -109,8 +109,10 @@ def control_panel() -> html.Div:
             html.Div(
                 className="note-block",
                 children=(
-                    "Во всех разделах неопределённость трактуется явно: доверительные интервалы,"
-                    " постериоры и Monte Carlo показывают ширину риска, а не только среднее."
+                    "Prior α/β задают стартовую уверенность в Bayesian-оценке конверсии: "
+                    "чем больше значения, тем сильнее влияние априорного ожидания. "
+                    "Seed меняет конкретную случайную выборку Monte Carlo, а CPI сдвигает "
+                    "границу окупаемости и влияет на P(LTV > CPI)."
                 ),
             ),
         ],

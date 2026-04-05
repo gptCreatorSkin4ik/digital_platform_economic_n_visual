@@ -8,7 +8,7 @@ from game_econ_lab.figures import make_sankey_figure
 from game_econ_lab.io import flow_report
 
 from dashboard_app.components import metric_card, page_shell
-from dashboard_app.state import BUNDLE
+from dashboard_app.state import get_bundle
 
 dash.register_page(__name__, path="/flows", name="Flows")
 
@@ -39,7 +39,7 @@ layout = page_shell(
 def update_flows(segment: str, cohort: str, lookback: int, resource_type: str):
     """Refresh the flows page."""
     report = flow_report(
-        BUNDLE,
+        get_bundle(),
         segment=segment,
         cohort=cohort,
         lookback_days=lookback,
