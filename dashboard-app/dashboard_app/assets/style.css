@@ -1,29 +1,42 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
 body {
   margin: 0;
-  font-family: "Segoe UI", sans-serif;
-  background: linear-gradient(180deg, #f5f1e8 0%, #fdf9f1 100%);
-  color: #1f2937;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #f4f7fb;
+  color: #10213a;
+  overflow-wrap: anywhere;
 }
 
 .app-frame {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 320px 1fr;
+  background: #f4f7fb;
 }
 
 .control-panel {
   padding: 28px 24px;
-  background: #13203a;
-  color: #f8f3e9;
+  background: linear-gradient(180deg, #0e1f3d 0%, #102b56 100%);
+  color: #eef4ff;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  border-right: 1px solid rgba(148, 163, 184, 0.24);
 }
 
 .brand-block h1,
 .page-header h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: #0e1f3d;
+}
+
+.brand-block h1 {
+  color: #f8fbff;
 }
 
 .eyebrow {
@@ -31,14 +44,22 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.75rem;
-  color: #d4b48c;
+  color: #f59e0b;
 }
 
 .lede,
 .note-block,
-.page-header p {
-  color: rgba(248, 243, 233, 0.85);
-  line-height: 1.5;
+.page-header p,
+.metric-helper,
+.callout,
+.toplist-card li {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.lede,
+.note-block {
+  color: rgba(238, 244, 255, 0.9);
 }
 
 .nav-stack {
@@ -47,12 +68,18 @@ body {
 }
 
 .nav-link {
-  color: #f8f3e9;
+  color: #eef4ff;
   text-decoration: none;
   padding: 10px 12px;
-  border: 1px solid rgba(248, 243, 233, 0.15);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(238, 244, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(15, 35, 67, 0.45);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  border-color: #f59e0b;
+  color: #fef3c7;
 }
 
 .control-stack {
@@ -61,17 +88,37 @@ body {
 }
 
 .control-stack label {
-  font-size: 0.85rem;
-  color: #e7d8c2;
+  font-size: 0.84rem;
+  color: #dbeafe;
 }
 
-.control-stack input {
-  padding: 10px 12px;
+.control-stack input,
+.control-stack .Select-control,
+.control-stack .Select-menu-outer,
+.control-stack .Select-placeholder,
+.control-stack .Select-value-label {
+  color: #0f172a !important;
+}
+
+.control-stack input,
+.control-stack .dash-dropdown,
+.control-stack .Select-control {
+  width: 100%;
+  padding: 8px 10px;
   border-radius: 10px;
-  border: none;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: #f8fbff;
+}
+
+.note-block {
+  background: rgba(15, 35, 67, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 14px;
+  padding: 14px;
 }
 
 .content-frame {
+  width: 100%;
   padding: 28px;
 }
 
@@ -81,36 +128,61 @@ body {
 }
 
 .page-header p {
-  color: #495366;
+  color: #334155;
+  margin-top: 8px;
 }
 
 .metric-grid,
 .chart-grid,
 .toplist-grid {
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 18px;
+}
+
+.chart-grid > *,
+.metric-grid > *,
+.toplist-grid > * {
+  width: 100%;
 }
 
 .metric-card,
 .callout,
 .toplist-card {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(19, 32, 58, 0.08);
-  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 16px;
   padding: 18px;
-  box-shadow: 0 14px 40px rgba(19, 32, 58, 0.06);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 .metric-title,
-.metric-helper {
+.metric-helper,
+.summary-stack p,
+.summary-stack li {
   margin: 0;
+}
+
+.summary-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.summary-stack ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.metric-title {
+  color: #334155;
 }
 
 .metric-value {
   margin: 10px 0 8px;
   font-size: 2rem;
   font-family: Georgia, "Times New Roman", serif;
+  color: #0f766e;
 }
 
 .toplist-card ul {
@@ -121,5 +193,14 @@ body {
 @media (max-width: 960px) {
   .app-frame {
     grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  }
+
+  .content-frame {
+    padding: 20px;
   }
 }

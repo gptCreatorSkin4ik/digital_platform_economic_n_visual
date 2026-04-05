@@ -8,7 +8,7 @@ from game_econ_lab.figures import make_lorenz_figure
 from game_econ_lab.io import inequality_report
 
 from dashboard_app.components import metric_card, page_shell
-from dashboard_app.state import BUNDLE
+from dashboard_app.state import get_bundle
 
 dash.register_page(__name__, path="/inequality", name="Inequality")
 
@@ -35,7 +35,7 @@ layout = page_shell(
 )
 def update_inequality(segment: str, cohort: str, lookback: int):
     """Refresh the inequality page."""
-    report = inequality_report(BUNDLE, segment=segment, cohort=cohort, lookback_days=lookback)
+    report = inequality_report(get_bundle(), segment=segment, cohort=cohort, lookback_days=lookback)
     cards = [
         metric_card(
             "Gini", f"{report['gini']:.3f}", "0 означает равенство, 1 — предельную концентрацию."

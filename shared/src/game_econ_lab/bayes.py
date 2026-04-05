@@ -17,23 +17,53 @@ def beta_posterior_params(
     return (alpha_prior + successes, beta_prior + failures)
 
 
+def credible_interval(
+    alpha_post: float,
+    beta_post: float,
+    credibility: float = 0.95,
+) -> tuple[float, float]:
+    """Return a central credible interval for a Beta posterior."""
+    tail = (1 - credibility) / 2
+    low, high = beta.ppf([tail, 1 - tail], alpha_post, beta_post)
+    return float(low), float(high)
+
+
+def prior_grid(
+    alpha_prior: float,
+    beta_prior: float,
+    grid_size: int = 400,
+) -> dict[str, list[float] | float]:
+    """Return a discrete prior density over theta for plotting."""
+    theta = np.linspace(1e-4, 1 - 1e-4, grid_size)
+    density = beta.pdf(theta, alpha_prior, beta_prior)
+    return {
+        "theta": theta.tolist(),
+        "density": density.tolist(),
+        "alpha_prior": float(alpha_prior),
+        "beta_prior": float(beta_prior),
+    }
+
+
 def posterior_grid(
     successes: int,
     total: int,
     alpha_prior: float = 1.0,
     beta_prior: float = 1.0,
     grid_size: int = 400,
-) -> dict[str, list[float]]:
+) -> dict[str, list[float] | float]:
     """Return a discrete posterior density over theta."""
     alpha_post, beta_post = beta_posterior_params(successes, total, alpha_prior, beta_prior)
-    theta = np.linspace(0.0, 1.0, grid_size)
+    theta = np.linspace(1e-4, 1 - 1e-4, grid_size)
     density = beta.pdf(theta, alpha_post, beta_post)
+    ci_low, ci_high = credible_interval(alpha_post, beta_post)
     return {
         "theta": theta.tolist(),
         "density": density.tolist(),
         "alpha_post": float(alpha_post),
         "beta_post": float(beta_post),
         "mean": float(alpha_post / (alpha_post + beta_post)),
+        "ci_low": ci_low,
+        "ci_high": ci_high,
     }
 
 

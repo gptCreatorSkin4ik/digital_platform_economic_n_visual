@@ -12,7 +12,7 @@ from game_econ_lab.figures import (
 from game_econ_lab.io import overview_report
 
 from dashboard_app.components import metric_card, page_shell
-from dashboard_app.state import BUNDLE
+from dashboard_app.state import get_bundle
 
 dash.register_page(__name__, path="/", name="Overview")
 
@@ -48,7 +48,7 @@ layout = page_shell(
 def update_overview(segment: str, cohort: str, lookback: int, cpi: float, seed: int):
     """Refresh the overview page."""
     report = overview_report(
-        BUNDLE, segment=segment, cohort=cohort, lookback_days=lookback, cpi=cpi, seed=seed
+        get_bundle(), segment=segment, cohort=cohort, lookback_days=lookback, cpi=cpi, seed=seed
     )
     conversion_rows = {row["variant"]: row for row in report["conversions"]["variants"]}
     cards = [
