@@ -1,0 +1,38 @@
+[
+  {
+    "name": "FoodFlow AI",
+    "category": "FoodTech",
+    "budget": 4200000,
+    "stage": "MVP",
+    "description": "Сервис прогнозирования спроса для кафе и dark kitchen на базе ИИ.",
+    "founder": "Алексей Романов",
+    "contact": "foodflow@investconnect.ru"
+  },
+  {
+    "name": "MedBridge",
+    "category": "HealthTech",
+    "budget": 8500000,
+    "stage": "Pre-seed",
+    "description": "Платформа телемедицины для региональных клиник и частных специалистов.",
+    "founder": "Мария Гордеева",
+    "contact": "medbridge@investconnect.ru"
+  },
+  {
+    "name": "SkillOrbit",
+    "category": "EdTech",
+    "budget": 3000000,
+    "stage": "Seed",
+    "description": "Микрообучение для команд продаж с адаптивной программой развития навыков.",
+    "founder": "Денис Панов",
+    "contact": "skillorbit@investconnect.ru"
+  },
+  {
+    "name": "LogiTrack",
+    "category": "Logistics",
+    "budget": 6100000,
+    "stage": "MVP",
+    "description": "Оптимизация маршрутов и контроль последней мили для e-commerce компаний.",
+    "founder": "Ирина Гусева",
+    "contact": "logitrack@investconnect.ru"
+  }
+]
