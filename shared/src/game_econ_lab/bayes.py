@@ -1,0 +1,57 @@
+"""Bayesian conversion helpers."""
+
+from __future__ import annotations
+
+import numpy as np
+from scipy.stats import beta
+
+
+def beta_posterior_params(
+    successes: int,
+    total: int,
+    alpha_prior: float = 1.0,
+    beta_prior: float = 1.0,
+) -> tuple[float, float]:
+    """Posterior parameters for Beta-Bernoulli model."""
+    failures = max(total - successes, 0)
+    return (alpha_prior + successes, beta_prior + failures)
+
+
+def posterior_grid(
+    successes: int,
+    total: int,
+    alpha_prior: float = 1.0,
+    beta_prior: float = 1.0,
+    grid_size: int = 400,
+) -> dict[str, list[float]]:
+    """Return a discrete posterior density over theta."""
+    alpha_post, beta_post = beta_posterior_params(successes, total, alpha_prior, beta_prior)
+    theta = np.linspace(0.0, 1.0, grid_size)
+    density = beta.pdf(theta, alpha_post, beta_post)
+    return {
+        "theta": theta.tolist(),
+        "density": density.tolist(),
+        "alpha_post": float(alpha_post),
+        "beta_post": float(beta_post),
+        "mean": float(alpha_post / (alpha_post + beta_post)),
+    }
+
+
+def probability_superiority(
+    successes_a: int,
+    total_a: int,
+    successes_b: int,
+    total_b: int,
+    alpha_prior: float = 1.0,
+    beta_prior: float = 1.0,
+    draws: int = 20_000,
+    seed: int | None = 42,
+) -> float:
+    """Estimate P(theta_B > theta_A) via Monte Carlo."""
+    rng = np.random.default_rng(seed)
+    alpha_a, beta_a = beta_posterior_params(successes_a, total_a, alpha_prior, beta_prior)
+    alpha_b, beta_b = beta_posterior_params(successes_b, total_b, alpha_prior, beta_prior)
+
+    samples_a = rng.beta(alpha_a, beta_a, draws)
+    samples_b = rng.beta(alpha_b, beta_b, draws)
+    return float(np.mean(samples_b > samples_a))

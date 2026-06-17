@@ -1,0 +1,53 @@
+[
+  {
+    "title": "AppMetrica — Retention Analysis",
+    "url": "https://appmetrica.yandex.com.tr/docs/en/mobile-reports/retention-report",
+    "note": "Официальная документация по retention и rolling retention."
+  },
+  {
+    "title": "AppMetrica — Cohort analysis",
+    "url": "https://appmetrica.yandex.com/docs/en/mobile-reports/cohort-report",
+    "note": "Официальная документация по cohort analysis."
+  },
+  {
+    "title": "Yandex DataLens — Dashboard",
+    "url": "https://yandex.cloud/en/docs/datalens/concepts/dashboard",
+    "note": "Концепция dashboard и виджетов."
+  },
+  {
+    "title": "ClickHouse Docs — What Is ClickHouse?",
+    "url": "https://docs-content.clickhouse.tech/docs/en/intro",
+    "note": "Обзор OLAP-контекста для аналитических витрин."
+  },
+  {
+    "title": "Steamworks — Authentication using Web API Keys",
+    "url": "https://partner.steamgames.com/doc/webapi_overview/auth",
+    "note": "Официальная страница по Web API keys."
+  },
+  {
+    "title": "Claus O. Wilke — Visualizing uncertainty",
+    "url": "https://clauswilke.com/dataviz/visualizing-uncertainty.html",
+    "note": "Практики визуализации неопределённости."
+  },
+  {
+    "title": "Cleveland & McGill — Graphical perception and graphical methods for analyzing scientific data",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17777913/",
+    "note": "Классическая работа о графическом восприятии."
+  },
+  {
+    "title": "WIPO — Monte Carlo simulation",
+    "url": "https://www.wipo.int/web-publications/intellectual-property-valuation-basics-for-technology-transfer-professionals/en/8-monte-carlo-simulation.html",
+    "note": "Объяснение Monte Carlo как метода анализа риска."
+  },
+  {
+    "title": "World Bank — Gini index",
+    "url": "https://data.worldbank.org/indicator/SI.POV.GINI/",
+    "note": "Базовая официальная справка по индексу Джини."
+  },
+  {
+    "title": "Machinations — Game economy design in Free-to-Play games",
+    "url": "https://machinations.io/articles/game-economy-design-free-to-play-games/",
+    "note": "Объяснение taps, sinks и pinch point."
+  }
+]
+
